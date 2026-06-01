@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Penghantaran Borang BE2026 – Unit Harga-Harga</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css">
+
+<style>
+:root{
+  --navy:#0a1628;--navy2:#0f2044;--blue:#1a4fad;--blue2:#2563eb;--accent:#38bdf8;
+  --gold:#f59e0b;--green:#10b981;--red:#ef4444;--purple:#8b5cf6;--cyan:#06b6d4;
+  --white:#fff;--bg:#eef3fa;--card:#fff;--border:#dde4f0;--text:#1e2d4a;--muted:#64748b;
+  --shadow:0 2px 14px rgba(10,22,40,.08);--shadow2:0 10px 34px rgba(10,22,40,.14);
+  --radius:14px;--font:'Plus Jakarta Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+
+.header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 50%,#112255 100%);color:#fff;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.header-inner{position:relative;display:flex;align-items:center;justify-content:space-between;padding:20px 32px;gap:20px;flex-wrap:wrap}
+.header-logo{display:flex;align-items:center;gap:16px}
+.header-badge{width:50px;height:50px;background:linear-gradient(135deg,var(--blue2),var(--accent));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.header-title h1{font-size:1.3rem;font-weight:800;letter-spacing:.02em;line-height:1.15}
+.header-title p{font-size:.8rem;opacity:.7;font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.header-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.survey-tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:4px 14px;font-size:.74rem;font-weight:600;letter-spacing:.04em}
+.updated{font-size:.74rem;opacity:.65}.updated span{font-family:var(--mono);color:var(--accent);opacity:1}
+
+.filterbar{background:#fff;border-bottom:1px solid var(--border);padding:11px 32px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:50;box-shadow:0 1px 8px rgba(10,22,40,.04)}
+.fgroup{display:flex;align-items:center;gap:7px}
+.fgroup label{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fgroup select,.fgroup input[type=number]{border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:.82rem;font-family:var(--font);color:var(--text);background:#fff;cursor:pointer}
+.fgroup select{min-width:118px}.fgroup input[type=number]{width:72px;font-family:var(--mono)}
+.fgroup select:focus,.fgroup input:focus{outline:none;border-color:var(--blue2)}
+.filterbar .spacer{flex:1}
+.urlwrap{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.urlwrap input{border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:.74rem;font-family:var(--mono);color:var(--text);width:200px;max-width:55vw}
+.urlwrap input:focus{outline:none;border-color:var(--blue2)}
+.btn{background:var(--blue2);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:.78rem;font-weight:600;font-family:var(--font);cursor:pointer;transition:background .2s,transform .1s}
+.btn:hover{background:var(--blue)}.btn:active{transform:scale(.97)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}.btn-ghost:hover{background:var(--bg);color:var(--text)}
+.btn-dark{background:var(--navy2)}.btn-dark:hover{background:var(--navy)}
+
+.main{padding:26px 32px;max-width:1640px;margin:0 auto}
+.sec-title{display:flex;align-items:center;gap:10px;margin:34px 0 16px}.sec-title:first-child{margin-top:0}
+.sec-title h2{font-size:.95rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy2)}
+.sec-title .pill{background:var(--blue2);color:#fff;border-radius:20px;padding:2px 10px;font-size:.68rem;font-weight:700;letter-spacing:.06em}
+.sec-divider{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);margin-left:8px}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(182px,1fr));gap:15px}
+.kpi-card{background:var(--card);border-radius:var(--radius);padding:19px 17px 15px;box-shadow:var(--shadow);border:1px solid var(--border);position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.kpi-card:hover{box-shadow:var(--shadow2);transform:translateY(-2px)}
+.kpi-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0}
+.c-blue::after{background:var(--blue2)}.c-accent::after{background:var(--accent)}.c-green::after{background:var(--green)}
+.c-gold::after{background:var(--gold)}.c-red::after{background:var(--red)}.c-purple::after{background:var(--purple)}
+.c-cyan::after{background:var(--cyan)}.c-navy::after{background:var(--navy2)}
+.kpi-label{font-size:.69rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px;line-height:1.35}
+.kpi-val{font-family:var(--mono);font-size:1.9rem;font-weight:500;color:var(--navy);line-height:1}
+.kpi-sub{font-size:.69rem;color:var(--muted);margin-top:7px;line-height:1.5}.kpi-sub b{color:var(--text);font-weight:700}
+.kpi-icon{position:absolute;right:15px;top:15px;font-size:1.35rem;opacity:.12}
+
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden;margin-bottom:20px}
+.card-head{padding:15px 22px 13px;border-bottom:1px solid var(--border);font-size:.84rem;font-weight:700;color:var(--navy2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-body{padding:16px 22px}
+table.dash-table{width:100%;border-collapse:collapse;font-size:.82rem}
+table.dash-table th{background:var(--bg);color:var(--navy2);font-weight:700;padding:9px 12px;text-align:left;font-size:.71rem;letter-spacing:.03em;text-transform:uppercase;border-bottom:2px solid var(--border);white-space:nowrap}
+table.dash-table th.num,table.dash-table td.num{text-align:right}
+table.dash-table td{padding:9px 12px;border-bottom:1px solid #f0f3fa;color:var(--text)}
+table.dash-table td.num{font-family:var(--mono)}
+table.dash-table tr:last-child td{border-bottom:none}
+table.dash-table tr.total td{font-weight:700;background:#f5f8ff;color:var(--navy2);border-top:2px solid var(--border)}
+tr.row-ok td{background:#f0fdf4}tr.row-mid td{background:#fffbeb}tr.row-low td{background:#fef2f2}
+tr.total.row-ok td{background:#dcfce7}tr.total.row-mid td{background:#fef3c7}tr.total.row-low td{background:#fee2e2}
+.mini{font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-left:3px}
+.st{display:inline-block;padding:2px 9px;border-radius:10px;font-size:.66rem;font-weight:700;letter-spacing:.03em}
+.st-ok{background:#d1fae5;color:#065f46}.st-mid{background:#fef3c7;color:#92400e}.st-low{background:#fee2e2;color:#991b1b}
+
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px;margin-bottom:20px}
+.chart-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);padding:18px 20px;margin-bottom:20px}
+.chart-card h3{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--navy2);margin-bottom:14px}
+.chart-wrap{position:relative;height:240px}
+.chart-empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:.8rem}
+
+#fe-table_wrapper{padding:0}
+#fe-table_wrapper .dataTables_filter input{border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-family:var(--font);font-size:.82rem}
+#fe-table_wrapper .dt-buttons button{background:var(--navy2);color:#fff;border:none;border-radius:7px;padding:6px 14px;font-size:.78rem;font-family:var(--font);font-weight:600;cursor:pointer;margin-right:4px}
+table#fe-table{font-size:.77rem}
+table#fe-table th{background:var(--navy2);color:#fff;font-size:.69rem;letter-spacing:.03em;text-transform:uppercase;padding:9px;white-space:nowrap}
+table#fe-table td{padding:7px 9px;border-bottom:1px solid #f0f3fa;white-space:nowrap}
+table#fe-table td:nth-child(n+3){font-family:var(--mono);text-align:right}
+table#fe-table tr.row-ok td{background:#f0fdf4}table#fe-table tr.row-mid td{background:#fffbeb}table#fe-table tr.row-low td{background:#fef2f2}
+.dataTables_paginate .paginate_button.current{background:var(--blue2)!important;color:#fff!important;border-radius:5px;border:none!important}
+
+#loading-overlay{position:fixed;inset:0;background:rgba(10,22,40,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(4px)}
+.spinner{width:48px;height:48px;border:4px solid rgba(255,255,255,.15);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loading-overlay p{color:#fff;margin-top:16px;font-size:.9rem;opacity:.8}
+.err-msg{background:#fff5f5;border:1px solid #fed7d7;color:#9b2c2c;border-radius:var(--radius);padding:18px 22px;font-size:.85rem;margin-bottom:20px}
+.dashboard-footer{text-align:center;color:var(--muted);font-size:.74rem;padding:24px 0 8px}
+
+@media(max-width:700px){.main{padding:16px}.header-inner{padding:16px}.filterbar{padding:10px 16px}.kpi-grid{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:1fr}.urlwrap input{width:100%}}
+@media print{
+  body{background:#fff}.filterbar{display:none}
+  .kpi-card,.chart-card,.card{box-shadow:none;border:1px solid #dee2e6;break-inside:avoid}
+  .header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a[href]:after{content:""}
+}
+</style>
+</head>
+<body>
+
+<div id="loading-overlay"><div class="spinner"></div><p>Memuatkan data BE2026...</p></div>
+
+<div class="header"><div class="header-inner">
+  <div class="header-logo">
+    <div class="header-badge">📄</div>
+    <div class="header-title">
+      <h1>LAPORAN PENGHANTARAN BORANG BE2026</h1>
+      <p>Rangka Kawalan Fasa 2 &amp; 3 &nbsp;·&nbsp; Hartanah (308) &amp; Runcit (337) &nbsp;·&nbsp; Unit Harga-Harga (UHH)</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="survey-tag">DOSM SELANGOR</div>
+    <div class="updated">Kemaskini: <span id="last-updated">—</span></div>
+  </div>
+</div></div>
+
+<div class="filterbar">
+  <div class="fgroup"><label>Fasa</label><select id="f-fasa" onchange="applyFilters()"><option value="">Semua</option><option value="2">Fasa 2</option><option value="3">Fasa 3</option></select></div>
+  <div class="fgroup"><label>Survei</label><select id="f-survei" onchange="applyFilters()"><option value="">Semua</option><option value="Hartanah">Hartanah (308)</option><option value="Runcit">Runcit (337)</option></select></div>
+  <div class="fgroup"><label>Penyelia</label><select id="f-penyelia" onchange="applyFilters()"><option value="">Semua</option></select></div>
+  <div class="fgroup"><label>Sasaran %</label><input type="number" id="f-target" value="45" min="0" max="100" step="1" onchange="applyFilters()"></div>
+  <div class="spacer"></div>
+  <button class="btn btn-dark" onclick="window.print()">🖨️ Simpan PDF</button>
+  <button class="btn btn-dark" onclick="sendEmail()">✉️ Hantar Email</button>
+  <div class="urlwrap">
+    <input type="text" id="sheet-url" placeholder="URL Google Sheet (CSV) ...">
+    <button class="btn" onclick="loadData()">⟳ Muat</button>
+    <button class="btn btn-ghost" onclick="loadDemo()">Demo</button>
+  </div>
+</div>
+
+<div class="main" id="dashboard" style="display:none">
+
+  <div class="sec-title"><h2>KPI Utama</h2><div class="pill" id="pill-scope">Keseluruhan</div><div class="sec-divider"></div></div>
+  <div class="kpi-grid" id="kpi-grid"></div>
+
+  <div class="sec-title"><h2>Operasi: Kawalan · Batching · Prosesan</h2><div class="sec-divider"></div></div>
+  <div class="card"><div class="card-head">⚙️ Aliran Operasi (mengikut kumpulan respon)</div>
+    <div class="card-body"><table class="dash-table" id="tbl-operasi"></table></div></div>
+
+  <div class="sec-title"><h2>Analisis Komposisi</h2><div class="sec-divider"></div></div>
+  <div class="grid-3">
+    <div class="chart-card"><h3>📊 Fasa BE2026 (11 / 50 / LK / Kod B / Belum)</h3><div class="chart-wrap"><canvas id="chart-fasa"></canvas></div></div>
+    <div class="chart-card"><h3>🍩 Hartanah vs Runcit · Unit Harga-Harga</h3><div class="chart-wrap"><canvas id="chart-survei"></canvas></div></div>
+    <div class="chart-card"><h3>🥧 Komposisi Status Response</h3><div class="chart-wrap"><canvas id="chart-resp"></canvas></div></div>
+  </div>
+
+  <div class="sec-title"><h2>Analisis Tarikh</h2><div class="sec-divider"></div></div>
+  <div class="grid-3">
+    <div class="chart-card"><h3>📈 Trend Hantar Kawalan (L)</h3><div class="chart-wrap"><canvas id="chart-kawalan"></canvas></div></div>
+    <div class="chart-card"><h3>📊 Trend Hantar Batching (M)</h3><div class="chart-wrap"><canvas id="chart-batching"></canvas></div></div>
+    <div class="chart-card"><h3>📈 Trend Prosesan Terima (O)</h3><div class="chart-wrap"><canvas id="chart-prosesan"></canvas></div></div>
+  </div>
+
+  <div class="sec-title"><h2>Ringkasan Penyelia</h2><div class="pill" id="pill-target1">Sasaran 45%</div><div class="sec-divider"></div></div>
+  <div class="card"><div class="card-head">🧑‍💼 Group by ID Penyelia &nbsp;<span style="font-weight:400;color:var(--muted);font-size:.74rem">· Siap = Kod 11+50+LK · Baki = sasaran − Siap</span></div>
+    <div class="card-body" style="overflow-x:auto"><table class="dash-table" id="tbl-penyelia"></table></div></div>
+
+  <div class="sec-title"><h2>Prestasi Pegawai Lapangan (FE)</h2><div class="pill" id="pill-target2">Sasaran 45%</div><div class="sec-divider"></div></div>
+  <div class="card"><div class="card-head">👤 Senarai Prestasi FE <span style="font-weight:400;color:var(--muted);font-size:.74rem">· diisih ikut % Capai · Baki = bil borang lagi untuk capai sasaran</span></div>
+    <div class="card-body" style="overflow-x:auto">
+      <table id="fe-table" class="display" style="width:100%">
+        <thead><tr>
+          <th>Nama FE</th><th>Penyelia</th><th>Agihan</th><th>Kod 11</th><th>Kod 50</th><th>LK</th>
+          <th>Kod B</th><th>Belum</th><th>Kawalan</th><th>Siap</th><th>% Capai</th><th>Baki</th><th>Status</th>
+        </tr></thead>
+        <tbody id="fe-tbody"></tbody>
+      </table>
+    </div></div>
+
+  <div class="dashboard-footer">Laporan Penghantaran Borang BE2026 · Unit Harga-Harga · data dimuat terus dari Google Sheet · paparan point-in-time</div>
+</div>
+
+<div id="no-data" style="display:none;padding:40px 32px">
+  <div class="err-msg">⚠️ Tiada data dipaparkan. Pastikan URL Google Sheet (CSV) sah dan klik <strong>Muat</strong>, atau klik <strong>Demo</strong>. Jika pemuatan gagal (CORS/rangkaian), pastikan helaian "Publish to web" sebagai CSV.</div>
+</div>
+
+<script>
+/* ═══ PEMETAAN LAJUR (43 lajur) ═══ */
+const COL={FASA:0,NO_SIRI:1,PENYELIA:2,FE:3,L_KAWALAN:11,M_BATCHING:12,N_NO_BATCH:13,O_PROSESAN:14,P_RESP:15,Q_REKOD:16,AP_SURVEI:41};
+/* Logik respon: 11=Kod 11 · 50=Kod 50 · 12–60=LK · 61–77=Kod B · kosong=Belum.  Siap = 11+50+LK */
+const DEFAULT_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSUeV4tfzv1ErhjT3e3o7P1lRO42zXMBb76TBHmUDe7lFHqS313TRIxol6nboeQIqYBsxo4FQrBdP8u/pub?gid=998975185&single=true&output=csv';
+
+let rawRows=[],curRows=[],feTable=null,charts={};
+if(window.Chart) Chart.defaults.animation=false;
+
+/* ═══ UTILS ═══ */
+function fmt(n){return (n==null||isNaN(n))?'0':Number(n).toLocaleString('ms-MY');}
+function pct(a,b){return b?Math.round(a/b*100):0;}
+function sub(a,b){return `${fmt(a)} <span class="mini">(${pct(a,b)}%)</span>`;}
+function getTarget(){return Math.max(0,Math.min(100,parseFloat(document.getElementById('f-target').value)||0));}
+
+const MONTHS={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11,mac:2,mei:4,ogo:7,ogos:7,dis:11};
+function parseDate(s){
+  if(!s)return null;s=String(s).trim();if(!s)return null;
+  let m=s.match(/^(\d{1,2})[-\/ ]([A-Za-z]{3,})[-\/ ](\d{2,4})$/);
+  if(m){const d=+m[1],mo=MONTHS[m[2].slice(0,3).toLowerCase()];let y=+m[3];if(y<100)y+=2000;if(mo!=null)return new Date(y,mo,d);}
+  m=s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})$/);
+  if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1]);}
+  const d=new Date(s);return isNaN(d)?null:d;
+}
+function hasDate(r,c){return parseDate(r[c])!==null;}
+function feName(r){return String(r[COL.FE]||'').trim()||'Tidak Dikenali';}
+function penyeliaName(r){return String(r[COL.PENYELIA]||'').trim()||'(Tiada)';}
+function fasaOf(r){const v=String(r[COL.FASA]||'');if(/fasa\s*2/i.test(v))return '2';if(/fasa\s*3/i.test(v))return '3';return v.trim()||'(lain)';}
+function surveiOf(r){const m=String(r[COL.AP_SURVEI]||'').match(/(\d{3})/);const c=m?m[1]:'';if(c==='308')return 'Hartanah';if(c==='337')return 'Runcit';return '(Lain)';}
+function respCode(r){const m=String(r[COL.P_RESP]||'').match(/^\s*(\d+)/);return m?parseInt(m[1],10):null;}
+function respGroup(r){const c=respCode(r);if(c===null)return 'belum';if(c===11)return 'k11';if(c===50)return 'k50';if(c>=12&&c<=60)return 'lk';return 'kodb';}
+
+/* ═══ PARSE CSV ═══ */
+function parseCSV(text){
+  const rows=[];let row=[],cur='',inQ=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(inQ){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++;}else inQ=false;}else cur+=c;}
+    else{if(c==='"')inQ=true;else if(c===',')row.push(cur),cur='';else if(c==='\n')row.push(cur),rows.push(row),row=[],cur='';else if(c==='\r'){}else cur+=c;}
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  return rows.slice(1).filter(r=>r.length>5&&r.some(x=>x&&x.trim()));
+}
+
+/* ═══ LOAD ═══ */
+async function loadData(){
+  const url=document.getElementById('sheet-url').value.trim();
+  if(!url){alert('Sila masukkan URL Google Sheet (CSV).');return;}
+  showLoading(true);
+  try{const res=await fetch(url);if(!res.ok)throw new Error('HTTP '+res.status);
+    const rows=parseCSV(await res.text());if(!rows.length)throw new Error('Tiada data');initData(rows);
+  }catch(e){showLoading(false);document.getElementById('no-data').style.display='block';document.getElementById('dashboard').style.display='none';console.error(e);}
+}
+function loadDemo(){showLoading(true);setTimeout(()=>initData(generateDemo()),400);}
+function showLoading(v){document.getElementById('loading-overlay').style.display=v?'flex':'none';}
+
+function initData(rows){
+  rawRows=rows;
+  const pens=[...new Set(rows.map(penyeliaName))].sort();
+  document.getElementById('f-penyelia').innerHTML='<option value="">Semua</option>'+pens.map(p=>`<option value="${p}">${p}</option>`).join('');
+  document.getElementById('last-updated').textContent=new Date().toLocaleString('ms-MY');
+  document.getElementById('dashboard').style.display='block';
+  document.getElementById('no-data').style.display='none';
+  applyFilters();showLoading(false);
+}
+
+function applyFilters(){
+  if(!rawRows.length)return;
+  const ff=document.getElementById('f-fasa').value,fs=document.getElementById('f-survei').value,fp=document.getElementById('f-penyelia').value;
+  curRows=rawRows.filter(r=>(!ff||fasaOf(r)===ff)&&(!fs||surveiOf(r)===fs)&&(!fp||penyeliaName(r)===fp));
+  const scope=[ff?('Fasa '+ff):null,fs||null,fp||null].filter(Boolean).join(' · ')||'Keseluruhan';
+  document.getElementById('pill-scope').textContent=scope;
+  const tg=getTarget();
+  document.getElementById('pill-target1').textContent='Sasaran '+tg+'%';
+  document.getElementById('pill-target2').textContent='Sasaran '+tg+'%';
+  renderKPI(curRows);renderOperasi(curRows);renderComposition(curRows);renderTrends(curRows);renderPenyelia(curRows);renderFE(curRows);
+}
+
+/* ═══ STATS ═══ */
+function stats(rows){
+  const s={total:rows.length,fe:new Set(),batch:new Set(),k11:0,k50:0,lk:0,kodb:0,belum:0,hartanah:0,runcit:0,
+    kaw:{a:0,lk:0,b:0,t:0},bat:{a:0,lk:0,b:0,t:0},ter:{a:0,lk:0,b:0,t:0}};
+  rows.forEach(r=>{
+    s.fe.add(feName(r));
+    const g=respGroup(r);
+    if(g==='k11')s.k11++;else if(g==='k50')s.k50++;else if(g==='lk')s.lk++;else if(g==='kodb')s.kodb++;else s.belum++;
+    const sv=surveiOf(r);if(sv==='Hartanah')s.hartanah++;else if(sv==='Runcit')s.runcit++;
+    const bn=String(r[COL.N_NO_BATCH]||'').trim();if(bn)s.batch.add(bn);
+    const grp=(g==='k11'||g==='k50')?'a':(g==='lk')?'lk':(g==='kodb')?'b':null;
+    if(hasDate(r,COL.L_KAWALAN)&&grp){s.kaw.t++;s.kaw[grp]++;}
+    if(hasDate(r,COL.M_BATCHING)&&grp){s.bat.t++;s.bat[grp]++;}
+    if(hasDate(r,COL.O_PROSESAN)&&grp){s.ter.t++;s.ter[grp]++;}
+  });
+  s.siap=s.k11+s.k50+s.lk;
+  return s;
+}
+function statusOf(capPct,target){
+  if(target<=0||capPct>=target)return {c:'st-ok',r:'row-ok',t:'CAPAI'};
+  if(capPct>=target*0.66)return {c:'st-mid',r:'row-mid',t:'Hampir'};
+  return {c:'st-low',r:'row-low',t:'Rendah'};
+}
+function baki(siap,agihan,target){return Math.max(0,Math.round(target/100*agihan)-siap);}
+
+/* ═══ KPI ═══ */
+function renderKPI(rows){
+  const s=stats(rows),t=s.total,tg=getTarget();
+  const capai=pct(s.siap,t),bk=baki(s.siap,t,tg);
+  const cards=[
+    {l:'Jumlah FE Aktif',v:s.fe.size,c:'c-navy',i:'🧑‍🔧'},
+    {l:'Jumlah No SIRI (Agihan)',v:t,c:'c-blue',i:'📋'},
+    {l:'Kod 11',v:s.k11,c:'c-green',i:'1️⃣',sub:`${pct(s.k11,t)}% drp Agihan`},
+    {l:'Kod 50',v:s.k50,c:'c-gold',i:'5️⃣'},
+    {l:'LK (12–60)',v:s.lk,c:'c-purple',i:'📝',sub:`${pct(s.lk,t)}% drp Agihan`},
+    {l:'Kod B (61–77)',v:s.kodb,c:'c-cyan',i:'⏳',sub:`${pct(s.kodb,t)}% · dalam proses`},
+    {l:'Belum Respon',v:s.belum,c:'c-red',i:'⬜',sub:`${pct(s.belum,t)}% drp Agihan`},
+    {l:'Siap (11+50+LK)',v:s.siap,c:'c-green',i:'✅',sub:`<b>${capai}%</b> capai · sasaran ${tg}%`},
+    {l:'Baki Perlu Hantar',v:bk,c:'c-red',i:'🎯',sub:`untuk capai ${tg}%`},
+    {l:'Hartanah (308)',v:s.hartanah,c:'c-cyan',i:'🏢',sub:`${pct(s.hartanah,t)}%`},
+    {l:'Runcit (337)',v:s.runcit,c:'c-accent',i:'🛒',sub:`${pct(s.runcit,t)}%`},
+    {l:'Hantar Kawalan',v:s.kaw.t,c:'c-green',i:'📤',sub:`11+50: <b>${fmt(s.kaw.a)}</b> · LK: <b>${fmt(s.kaw.lk)}</b>`},
+    {l:'Batching',v:s.bat.t,c:'c-gold',i:'📦',sub:`11+50: <b>${fmt(s.bat.a)}</b> · LK: <b>${fmt(s.bat.lk)}</b>`},
+    {l:'Prosesan Terima',v:s.ter.t,c:'c-cyan',i:'📥',sub:`11+50: <b>${fmt(s.ter.a)}</b> · LK: <b>${fmt(s.ter.lk)}</b>`},
+    {l:'Jumlah Batch (unik)',v:s.batch.size,c:'c-navy',i:'🔢'},
+  ];
+  document.getElementById('kpi-grid').innerHTML=cards.map(k=>`
+    <div class="kpi-card ${k.c}"><div class="kpi-icon">${k.i}</div>
+      <div class="kpi-label">${k.l}</div><div class="kpi-val">${fmt(k.v)}</div>
+      ${k.sub?`<div class="kpi-sub">${k.sub}</div>`:''}</div>`).join('');
+}
+
+/* ═══ OPERASI ═══ */
+function renderOperasi(rows){
+  const s=stats(rows);
+  const rs=[
+    ['Kod 11 + Kod 50',s.kaw.a,s.bat.a,s.ter.a,s.k11+s.k50],
+    ['LK (12–60)',s.kaw.lk,s.bat.lk,s.ter.lk,s.lk],
+    ['Kod B (61–77)',s.kaw.b,s.bat.b,s.ter.b,s.kodb],
+    ['Jumlah (ada respon)',s.kaw.a+s.kaw.lk+s.kaw.b,s.bat.a+s.bat.lk+s.bat.b,s.ter.a+s.ter.lk+s.ter.b,s.k11+s.k50+s.lk+s.kodb],
+  ];
+  document.getElementById('tbl-operasi').innerHTML=`
+    <thead><tr><th>Kumpulan Respon</th><th class="num">Asas (kes)</th><th class="num">Hantar Kawalan</th><th class="num">Batching</th><th class="num">Prosesan Terima</th></tr></thead>
+    <tbody>${rs.map((r,i)=>`<tr ${i===3?'class="total"':''}><td>${r[0]}</td><td class="num">${fmt(r[4])}</td><td class="num">${sub(r[1],r[4])}</td><td class="num">${sub(r[2],r[4])}</td><td class="num">${sub(r[3],r[4])}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ═══ CHARTS ═══ */
+function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+function donutOpts(){return{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:"'Plus Jakarta Sans'",size:11}}}}};}
+function renderComposition(rows){
+  const fa={'2':{k11:0,k50:0,lk:0,kodb:0,belum:0},'3':{k11:0,k50:0,lk:0,kodb:0,belum:0}};
+  rows.forEach(r=>{const f=fasaOf(r);if(!fa[f])return;const g=respGroup(r);fa[f][g==='k11'?'k11':g==='k50'?'k50':g==='lk'?'lk':g==='kodb'?'kodb':'belum']++;});
+  destroyChart('chart-fasa');
+  charts['chart-fasa']=new Chart(document.getElementById('chart-fasa'),{type:'bar',
+    data:{labels:['Fasa 2','Fasa 3'],datasets:[
+      {label:'Kod 11',data:[fa['2'].k11,fa['3'].k11],backgroundColor:'#10b981'},
+      {label:'Kod 50',data:[fa['2'].k50,fa['3'].k50],backgroundColor:'#f59e0b'},
+      {label:'LK',data:[fa['2'].lk,fa['3'].lk],backgroundColor:'#8b5cf6'},
+      {label:'Kod B',data:[fa['2'].kodb,fa['3'].kodb],backgroundColor:'#06b6d4'},
+      {label:'Belum',data:[fa['2'].belum,fa['3'].belum],backgroundColor:'#e2e8f0'}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:10}}}},
+      scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{font:{size:10}}}}}});
+  const s=stats(rows);
+  destroyChart('chart-survei');
+  charts['chart-survei']=new Chart(document.getElementById('chart-survei'),{type:'doughnut',
+    data:{labels:['Hartanah (308)','Runcit (337)'],datasets:[{data:[s.hartanah,s.runcit],backgroundColor:['#06b6d4','#38bdf8'],borderWidth:2,borderColor:'#fff'}]},options:donutOpts()});
+  destroyChart('chart-resp');
+  charts['chart-resp']=new Chart(document.getElementById('chart-resp'),{type:'pie',
+    data:{labels:['Kod 11','Kod 50','LK','Kod B','Belum'],datasets:[{data:[s.k11,s.k50,s.lk,s.kodb,s.belum],backgroundColor:['#10b981','#f59e0b','#8b5cf6','#06b6d4','#ef4444'],borderWidth:2,borderColor:'#fff'}]},options:donutOpts()});
+}
+
+/* ═══ TRENDS ═══ */
+function trendByDate(rows,col){
+  const map={};
+  rows.forEach(r=>{const d=parseDate(r[col]);if(!d)return;const p=n=>String(n).padStart(2,'0');const k=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;map[k]=(map[k]||0)+1;});
+  const keys=Object.keys(map).sort();
+  return{labels:keys.map(k=>{const[y,m,dd]=k.split('-');return `${dd}/${m}/${y.slice(2)}`;}),data:keys.map(k=>map[k])};
+}
+function emptyOrChart(id,tr,cfg){
+  const cv=document.getElementById(id);if(!cv)return;const w=cv.parentElement;
+  const old=w.querySelector('.chart-empty');if(old)old.remove();destroyChart(id);
+  if(!tr.labels.length){cv.style.display='none';const n=document.createElement('div');n.className='chart-empty';n.textContent='Tiada data lagi.';w.appendChild(n);return;}
+  cv.style.display='';charts[id]=new Chart(cv,cfg());
+}
+function lineOpts(){return{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},maxRotation:45},grid:{display:false}},y:{beginAtZero:true,ticks:{font:{size:10}}}}};}
+function renderTrends(rows){
+  const kw=trendByDate(rows,COL.L_KAWALAN),bt=trendByDate(rows,COL.M_BATCHING),pr=trendByDate(rows,COL.O_PROSESAN);
+  emptyOrChart('chart-kawalan',kw,()=>({type:'line',data:{labels:kw.labels,datasets:[{label:'Kawalan',data:kw.data,borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.08)',tension:.4,fill:true,pointRadius:3}]},options:lineOpts()}));
+  emptyOrChart('chart-batching',bt,()=>({type:'bar',data:{labels:bt.labels,datasets:[{label:'Batching',data:bt.data,backgroundColor:'rgba(245,158,11,.75)',borderRadius:5}]},options:lineOpts()}));
+  emptyOrChart('chart-prosesan',pr,()=>({type:'line',data:{labels:pr.labels,datasets:[{label:'Terima',data:pr.data,borderColor:'#10b981',backgroundColor:'rgba(16,185,129,.08)',tension:.4,fill:true,pointRadius:3}]},options:lineOpts()}));
+}
+
+/* ═══ PENYELIA ═══ */
+function groupAgg(rows,keyFn){
+  const m={};
+  rows.forEach(r=>{const k=keyFn(r);const o=(m[k]=m[k]||{fe:new Set(),agi:0,k11:0,k50:0,lk:0,kodb:0,belum:0,kaw:0});
+    o.fe.add(feName(r));o.agi++;const g=respGroup(r);
+    if(g==='k11')o.k11++;else if(g==='k50')o.k50++;else if(g==='lk')o.lk++;else if(g==='kodb')o.kodb++;else o.belum++;
+    if(hasDate(r,COL.L_KAWALAN))o.kaw++;});
+  return m;
+}
+function renderPenyelia(rows){
+  const tg=getTarget(),m=groupAgg(rows,penyeliaName);
+  const ent=Object.entries(m).sort((a,b)=>b[1].agi-a[1].agi);
+  const T={fe:new Set(),agi:0,k11:0,k50:0,lk:0,kodb:0,belum:0,kaw:0};
+  rows.forEach(r=>T.fe.add(feName(r)));
+  ent.forEach(([,d])=>{['agi','k11','k50','lk','kodb','belum','kaw'].forEach(k=>T[k]+=d[k]);});
+  function rowHTML(name,d,isTot){
+    const siap=d.k11+d.k50+d.lk,cap=pct(siap,d.agi),bk=baki(siap,d.agi,tg),st=statusOf(cap,tg);
+    return `<tr class="${isTot?'total ':''}${st.r}"><td>${name}</td><td class="num">${fmt(d.fe.size)}</td><td class="num">${fmt(d.agi)}</td>
+      <td class="num">${fmt(d.k11)}</td><td class="num">${fmt(d.k50)}</td><td class="num">${fmt(d.lk)}</td><td class="num">${fmt(d.kodb)}</td><td class="num">${fmt(d.belum)}</td>
+      <td class="num">${fmt(d.kaw)}</td><td class="num">${fmt(siap)}</td><td class="num">${cap}%</td><td class="num">${fmt(bk)}</td><td><span class="st ${st.c}">${st.t}</span></td></tr>`;
+  }
+  document.getElementById('tbl-penyelia').innerHTML=`
+    <thead><tr><th>ID Penyelia</th><th class="num">Bil FE</th><th class="num">Agihan</th><th class="num">Kod 11</th><th class="num">Kod 50</th><th class="num">LK</th><th class="num">Kod B</th><th class="num">Belum</th><th class="num">Kawalan</th><th class="num">Siap</th><th class="num">% Capai</th><th class="num">Baki</th><th>Status</th></tr></thead>
+    <tbody>${ent.map(([n,d])=>rowHTML(n,d,false)).join('')}${rowHTML('JUMLAH',T,true)}</tbody>`;
+}
+
+/* ═══ FE TABLE ═══ */
+function renderFE(rows){
+  const tg=getTarget(),m={};
+  rows.forEach(r=>{const fe=feName(r);const o=(m[fe]=m[fe]||{pen:penyeliaName(r),agi:0,k11:0,k50:0,lk:0,kodb:0,belum:0,kaw:0});
+    o.agi++;const g=respGroup(r);
+    if(g==='k11')o.k11++;else if(g==='k50')o.k50++;else if(g==='lk')o.lk++;else if(g==='kodb')o.kodb++;else o.belum++;
+    if(hasDate(r,COL.L_KAWALAN))o.kaw++;});
+  document.getElementById('fe-tbody').innerHTML=Object.entries(m).map(([fe,d])=>{
+    const siap=d.k11+d.k50+d.lk,cap=pct(siap,d.agi),bk=baki(siap,d.agi,tg),st=statusOf(cap,tg);
+    return `<tr class="${st.r}"><td>${fe}</td><td style="text-align:left;font-family:var(--font)">${d.pen}</td><td>${fmt(d.agi)}</td><td>${fmt(d.k11)}</td><td>${fmt(d.k50)}</td><td>${fmt(d.lk)}</td><td>${fmt(d.kodb)}</td><td>${fmt(d.belum)}</td><td>${fmt(d.kaw)}</td><td>${fmt(siap)}</td><td>${cap}%</td><td>${fmt(bk)}</td><td><span class="st ${st.c}">${st.t}</span></td></tr>`;
+  }).join('');
+  if(feTable){feTable.destroy();feTable=null;}
+  feTable=$('#fe-table').DataTable({dom:'Bfrtip',
+    buttons:[{extend:'csv',text:'⬇ Export CSV',filename:'prestasi_fe_be2026'}],
+    pageLength:15,order:[[10,'desc']],scrollX:true,stripeClasses:[],
+    language:{search:'Cari:',paginate:{previous:'‹',next:'›'},info:'Paparan _START_–_END_ drp _TOTAL_ FE',lengthMenu:'Papar _MENU_',zeroRecords:'Tiada rekod',infoEmpty:'Tiada rekod',infoFiltered:'(ditapis drp _MAX_)'},
+    columnDefs:[{targets:'_all',className:'dt-right'},{targets:[0,1],className:''},{targets:10,render:(d,t)=>(t==='sort'||t==='type')?parseFloat(d):d}]});
+}
+
+/* ═══ HANTAR EMAIL (mailto dengan ringkasan) ═══ */
+function sendEmail(){
+  if(!curRows.length){alert('Tiada data.');return;}
+  const s=stats(curRows),tg=getTarget(),cap=pct(s.siap,s.total),bk=baki(s.siap,s.total,tg);
+  const scope=document.getElementById('pill-scope').textContent;
+  const tarikh=new Date().toLocaleString('ms-MY');
+  const subject=`Laporan Penghantaran Borang BE2026 — ${scope} (${new Date().toLocaleDateString('ms-MY')})`;
+  const body=
+`LAPORAN PENGHANTARAN BORANG BE2026 — Unit Harga-Harga
+Skop: ${scope}
+Kemaskini: ${tarikh}
+
+RINGKASAN KPI
+- Jumlah FE Aktif : ${fmt(s.fe.size)}
+- Jumlah Agihan (No SIRI) : ${fmt(s.total)}
+- Kod 11 : ${fmt(s.k11)} (${pct(s.k11,s.total)}%)
+- Kod 50 : ${fmt(s.k50)}
+- LK (12-60) : ${fmt(s.lk)} (${pct(s.lk,s.total)}%)
+- Kod B (61-77) : ${fmt(s.kodb)}
+- Belum Respon : ${fmt(s.belum)} (${pct(s.belum,s.total)}%)
+- Hartanah (308) : ${fmt(s.hartanah)} | Runcit (337) : ${fmt(s.runcit)}
+- Hantar Kawalan : ${fmt(s.kaw.t)}
+- Jumlah Batch (unik) : ${fmt(s.batch.size)}
+
+PENCAPAIAN (Siap = Kod 11+50+LK)
+- Siap : ${fmt(s.siap)} (${cap}%)
+- Sasaran : ${tg}%
+- Baki perlu hantar : ${fmt(bk)}
+
+(Sila lampirkan fail PDF laporan yang disimpan melalui butang "Simpan PDF".)`;
+  window.location.href='mailto:?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+
+/* ═══ DEMO ═══ */
+function generateDemo(){
+  const fes=['QISTINA','HANA','NUAIM','ZAWANI','MAISARAH','IKHWAN','NAJWA','ALFIAN','AIMAN','AZIM','AINUDDIN','SYIMAH'];
+  const pens=['nursyuzalawaty','suhaina.wahab','ahmadmaliki'];
+  const fasas=['Fasa 2 - Selain NPI','Fasa 3'];
+  const survei=['337 - Perdagangan Borong & Runcit','308 - Perkhidmatan Aktiviti Hartanah'];
+  const codes=['11-Borang Lengkap','50-Salah Penyiasatan','21-Alamat tidak dikesan','22-Tiada pertubuhan','23-Berpindah','31-Tidak beroperasi','40-Telah tutup','71-Berjanji hantar','76-Dalam proses','77-Lain-lain'];
+  const months=['May','Jun'];const rows=[];
+  for(let i=0;i<600;i++){const row=new Array(43).fill('');
+    row[COL.FASA]=fasas[Math.random()>.85?1:0];row[COL.NO_SIRI]='SIRI'+(100000+i);
+    row[COL.PENYELIA]=pens[i%pens.length];row[COL.FE]=fes[i%fes.length];
+    row[COL.AP_SURVEI]=survei[Math.random()>.2?0:1];
+    if(Math.random()>.5){row[COL.P_RESP]=Math.random()>.8?codes[0]:codes[Math.floor(Math.random()*codes.length)];
+      if(Math.random()>.55){const dd=1+Math.floor(Math.random()*28);row[COL.L_KAWALAN]=`${dd}-${months[Math.floor(Math.random()*2)]}-26`;}}
+    rows.push(row);}
+  return rows;
+}
+
+setInterval(()=>{const u=document.getElementById('sheet-url').value.trim();if(u&&rawRows.length)loadData();},10*60*1000);
+(function(){const inp=document.getElementById('sheet-url');if(DEFAULT_URL){inp.value=DEFAULT_URL;loadData();}else{showLoading(false);document.getElementById('no-data').style.display='block';}})();
+</script>
+</body>
+</html>
